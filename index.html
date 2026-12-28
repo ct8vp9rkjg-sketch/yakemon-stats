@@ -60,7 +60,12 @@ a{color:var(--blue);font-weight:650;text-decoration:none}a:hover{text-decoration
 .sprite-cell{padding:2px 0!important;text-align:center!important;vertical-align:middle}.sprite-cell img{display:block;width:30px;height:30px;max-width:100%;object-fit:contain;margin:0 auto;image-rendering:pixelated}.sprite-head{font-size:9px!important;text-align:center!important}@media(max-width:600px){.sprite-cell img{width:25px;height:25px}.sprite-head{font-size:8px!important}}
 th:first-child,td:first-child{text-align:center;padding-left:0;border-right:0}
 @media(max-width:600px){th:first-child,td:first-child{padding-left:0}}
-.type-option span{padding:0!important;border:0!important;background:transparent!important;font-size:11px!important;color:#344054!important}@media(max-width:600px){.type-option span{padding:0!important;font-size:10px!important}}\n</style></head><body>
+.type-option span{padding:0!important;border:0!important;background:transparent!important;font-size:11px!important;color:#344054!important}@media(max-width:600px){.type-option span{padding:0!important;font-size:10px!important}}\n
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.sort-indicator{display:inline-block;margin-left:2px;font-size:9px;color:var(--blue)}
+.empty-message{padding:22px 8px!important;text-align:center!important;color:#667384;font-weight:700;white-space:normal}
+</style></head><body>
 <header><h1>ヤケモン種族値一覧</h1><p>図鑑番号順・名前から指定された役割論理専用wikiのページを開けます</p></header>
 <main>
 <input class="modal-toggle" id="modal-toggle" type="checkbox" aria-hidden="true"/>
@@ -110,6 +115,7 @@ th:first-child,td:first-child{text-align:center;padding-left:0;border-right:0}
   </section>
 </div>
 <div class="wrap"><table><colgroup><col style="width:9%"/><col style="width:30%"/><col style="width:11%"/><col style="width:7%"/><col style="width:7%"/><col style="width:7%"/><col style="width:7%"/><col style="width:7%"/><col style="width:7%"/><col style="width:8%"/></colgroup><thead><tr><th class="sprite-head">絵</th><th>ポケモン</th><th>タイプ</th><th>HP</th><th>攻撃</th><th>防御</th><th>特攻</th><th>特防</th><th>素早</th><th>合計</th></tr></thead><tbody id="body">
+<tr id="empty-result" hidden><td colspan="10" class="empty-message">お探しのヤケモンはいませんでした</td></tr>
 <tr data-name="メガフシギバナ"><td class="sprite-cell"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAADXUAAA11AFeZeUIAAALnElEQVR4nO1aMazjxhF9clwIQQoWKQjHQFS4YGEcWBlC4EL5TQjDhYoDTBxcrK/6Jf2LQDACRHYREC6+Waq6sDJYMs1hm3yrcKGSOFzB4opv4OCwXMApVBzAFNSshsslKelsBzD8GlHkcnfe25nZ2ZWAX/Er/m/I1h/V175bm/ey9Ud13zu/CBDxbP1RvS+nWgT+/RctBCe6L6f1vpxqMfh90zt+Ckx+6gGeLKIOid8u/oNl+K/B96LQAQC854SD7R5vk9fi8KMJYCMKADdF2vp+6wt9/Wiz6bT/+vpav3PrC1z5zuC4d4XS15eI8doCEHHTUD9NAIyTuCsUHm02+Pr6GrZ+iOBNkaIQUW8/f/zq7/jnnz/V308V4yIB+Gx/8s1X+O7Tz/Wzu0KNGmvirlCjM03tgK5IQCMAB4kxJsRZAhDxT775St8j8qZxZBAXx4Yh8pyUKTIfa6j9XaEGRThJANPNTXKchDkTYwL4adLrLWZfZn/neE6fCG+OvfxkEdXmIH1G2AzuA+WIcDYdFGEIV75zkghXvoMniGqbCG8MvWgjzzE2uG32/TRBvN0gnE0RzqYAjiJcgivfOendK9+xrlSjHtAHG/lT4p1Imwhn006f3336eW8e4OBL67nozQE0+zail7gsrQ59AhDec8KT4tpEn02m/WY+GAwBP006hcxdoc4mf6l7n4NbX1jHuSnSVrFkoleAx9tkopSaKKUmd4WCnyYXEfHTZNBFl0Fwdp82XPkObn1hJft4m0zuCmVdDQY9gHeglJqcUpr2gdyfE14GAYTrttq9NVcnCz1G9q5QUEpN6L5tFbgoCZ66/pqzT+Tpk8gvgwC5lL3e0DfeTZECRXPNxzlnT3CWADSgUmryBO0lsi8JPd4mE8dxRre1Q6FwU6S4hegks1tfaLKPt5flmbMEIHfiRpCBh1yhReHup5Sa0N6eZlq4Lva7AtO5r/vLpQQAZNdL+JujoET0CY7ruG2W3WSln+93jWuoTA56w8V1gM2APpckEPlcSkCIzn3gGA7AUWAa67PlVBNzHKcmgYn4csEGW/jIt4A792t6B+gKctFukCsNHNVuQe60B1z7bs1dnGY/m7kQrou0qjo5gETYFNXEJJhvm+ts0ZwnhNtrfZ+3syHfAlUUa94nC8BJmwPQwPp5mmrjgbYAnDwAhPeVvu4YKyVyIayEtAhxE0b79VGMfNtMSrjyW/bZwmJQgD7SHcKHZ2RMWlWNMZu8Hf8HtzcF4O9wCNcdnU0SgciSVwAAgrm+z5HFhRbBmgNsMcVJc1ekDgEgXPnIFhvkrNx1wqDOWaLb7wqEZQHMGo/IZi7EgSwXIZcSy1TYmTM7zMmgcMjiApA7ZAe7+tDygCHiJmmzndme3I2yPH0Py6K17udSIvN83W6ZpsdEOCIAH9Pm8iQQPTPFqqJ4oj3ATVY1J8Rn1eyUfyc3BBr3m66vW8SJvI7zWTvRLYMASwDhYUnMhQDSFNn9HiHa7n0qzGSZw+/0Q/z0MmKSn879wfijDlvxd3A7jWAO4DjrY6B8QDBndSwf8Pa2CbQl799w8vkWKO+Bhx+78Gbdxt7s+Pn82wrPv21i9sUrF+U98OplhenHH+Lh/XP8LfwQfyrfxl/++3v8Yfoufng5xQ8vp/j38xzeO+8gl7L1CQAPnd8he/4Cr15WePNtF2++3fRbZAUefux2bOGg8d99v2n37vsuXrw68jDb0zs6BPhMDqm93xXAomnH43s695vZP9z7fudYzxHC2bQV/518EAQINzn2gPYmCquhdX65ALJd+95+VyDbtZOgmaMmThjUwLir8KUOB+PIsH/ke932xi1xW3nWzYufJsiul/h+d3z21lzpokeLcL/XRZS3Ppa/VVkO5gOb7X05hAqiVilpizmuWCs+1xtd7pqbItu2mW9dzU3Nlwsg2TfPcymxXR5/DgsCoa/TZKVz01hOoIniucwUI9+yZdAJg5onEC5Eq9Q9uOXrnA1w3BUKz2KBNFkBAFzP65AGABHFSIMFpuvr1kTZiHHw5Ggm93zLcgCfXXoING7ihEEtori5cdjx3gQLFP75R9kmbooUAgK6/wOI+G3lAQCesWetHeTWXuhwD6B2wDGH0fNWJUhqqUxOkMlOp2my0oYKuYUfLADgojN9wH6iQ+MQcQB4FovmIpjrmj87fAegd362egRoROAhzPcPWgC+Q+rDbeXhholAOeDUEyJqSwetQm4hIFrPTfL8PuQOCObH1WfdEM0Wm0aMRTtHkQj8Gmh70EnnASqTkxSob+E1xq0aArZEd8qvNIUfNbFveS6iGF/KFH/dNt/17OO4HOoye32tyVm35Bbo9gdPOulQ1MRNkZ414zZc+Q4eHIQ0EQQCz2KBLxfNd8r+hOncP7r1gfx03mzEsri5R+GyX2+glJoQYQ6l1GRUACcMaqoVgPaMcJJ+mvQeXA6dyw9BrwZyZ33OY1t7ABVPc78Ji2AOJwxqLgKJAgycBxBp6ryzPAULnQOexQIPVnav8NMEQm51e2rjpwmcJMH0vmiT7UEaLHTSM1eszs5zvdG5whRo8EiMzzQfxFF7baCUKYJAIC8LLL22IdyleaLrEAHgRqJFmvodAtUBNnARWnFuiKZXuQM6IUDxxVGVZcfIpedDyoZktssANJ7w2XKKZ7FoMrzc6mcEJ2k8wix2aIwhCLnVRM2kZ547kLvrfMG+84nWAtBNs+P9rtDL3n7m9yYu4CiESZp/J5eXMkWarPBglaJKc7hed+mzQURxpyzXfR/uURLkHHjm5zh6gNxZZ5+jDJsaPfY9rNL8JINNVGWJVZqjWMUonfn4CwbysjtBHK2ihxVO/JN7wRsAm31qxNzMLFEfyRgqivG0VNjPGrHCef9/+cJ52HouohhOssLXwQpPS4VH8uhdY2Q15E4vcYOeMPcbb5A7OMnhlyMmCgC84YRBTQ35mtoa7xDrq6KJUydZ4Qvhd5LgqVgVJR7JWJP3sszal5JZSwR9Hcyb5Hpwc06I5wCby9P7lAgnjuPUupJie3x6WcjtsQylwQ2v4Mh2GcJ5aF0lTkFeFlCyyRlO0PUsJTM9Pm2YnCCEkll72Vtv4CRJpy8VRa2f+No/XLLEwQcRUawNq9Icrlh22pnLGN84mSDDNQ41Pl1rdx0gz2GKNiigKYDZoLX1NcikwQJVVcEVS71huSnSXq/oED3A3OzcFKnu1ybAKcVSmqyshE0ombXqgJM2QyKKGzLBXBsJvyFx6wugas4HNA6z2ZvlWcH4tFQtz7ORHyuQTsH0vrAm2pYA3jqqg0BYqzIeBkJuNWEqh299gQ+880+IPvAcoPSOwrJZ7HP5czG9L1CVJRyLAJ1S2Kz5OSgLk2F5WUBFEaqqgrrQ0Kfl8XyAz76SGZwgHEykZqI9JQzMEGiVwiqTk76SlC9HThAiTVbaGwDAyxI4PTFvgtrRp5BbTZ7i3SRiqwnOWWWWnt8hD5yYA2yDk4FpskKK46bnaTm+9X2ERjAhlsiFD/QsfUpmwIHk9L5AjhHSlhAiL+orqjoC0OnPKRnVfCcFIGJ7KHADvsgyOEnSWiXGxrskEfIQss0+8Bp/kTE7pc8UaOqKnkOMVsY/Q+Qx5GXRVHhR1ByCBCFUFCGnYqjHHvv/AzwP1cF9zsXYn5Jap81yN/rvMen1nxNQEuTeRZWriiJ9EKNrDMtJd0cAbx3VxSqGK5Y6IdH62beWXgrzX2dWlGWdzxo7zPi3xXYaLHS/abColVIT13Vr7nkcrVWAyAONF9A10JAvVjGm983Sp6LX/1HkVCiZNUmwLDRhfk0JFGiLyv+m1+eZnRMhVyzhiqUmXyVpi2xVlqD/EI+6+4+EKs1RlSWm9wXKMNS7U/oO9Ce5MbRCoFwf//vne80PplrRsqz9eHXRIJfCCYO6shy8VGUJ/r8yc4N2Dn42MpeAKtOqLLXwThjUfBL4+d7POTm/GPwP/U/QWyhP8SMAAAAASUVORK5CYII=" alt="メガフシギバナのドット絵"/></td><td><a href="https://w.atwiki.jp/yakuwarironri66/pages/74.html" rel="noopener noreferrer" target="_blank">メガフシギバナ</a></td><td class="type-cell"><span class="type-badge type-くさ">くさ</span> <span class="type-badge type-どく">どく</span></td><td class="stat">80</td><td class="stat">100</td><td class="stat">123</td><td class="stat">122</td><td class="stat">120</td><td class="stat">80</td><td class="stat total">625</td></tr>
 <tr data-name="メガピクシー"><td class="sprite-cell"><img src="data:image/png;base64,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" alt="メガピクシーのドット絵"/></td><td><a href="https://w.atwiki.jp/yakuwarironri66/pages/261.html" rel="noopener noreferrer" target="_blank">メガピクシー</a></td><td class="type-cell"><span class="type-badge type-フェアリー">フェアリー</span> <span class="type-badge type-ひこう">ひこう</span></td><td class="stat">95</td><td class="stat">80</td><td class="stat">93</td><td class="stat">135</td><td class="stat">110</td><td class="stat">70</td><td class="stat total">583</td></tr>
 <tr data-name="アローラキュウコン"><td class="sprite-cell"><img src="data:image/png;base64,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" alt="アローラキュウコンのドット絵"/></td><td><a href="https://w.atwiki.jp/yakuwarironri66/pages/2023.html" rel="noopener noreferrer" target="_blank">アローラキュウコン</a></td><td class="type-cell"><span class="type-badge type-こおり">こおり</span> <span class="type-badge type-フェアリー">フェアリー</span></td><td class="stat">73</td><td class="stat">67</td><td class="stat">75</td><td class="stat">81</td><td class="stat">100</td><td class="stat">109</td><td class="stat total">505</td></tr>
@@ -179,9 +185,11 @@ th:first-child,td:first-child{text-align:center;padding-left:0;border-right:0}
     const modalToggle = document.getElementById('modal-toggle');
     const typeInputs = Array.from(document.querySelectorAll('#type-options input[type="checkbox"]'));
     const modeInputs = Array.from(document.querySelectorAll('input[name="type-mode"]'));
-    const rows = Array.from(document.querySelectorAll('#body tr'));
+    const tbody = document.getElementById('body');
+    const rows = Array.from(document.querySelectorAll('#body tr[data-name]'));
+    const emptyRow = document.getElementById('empty-result');
 
-    if (!applyButton || !clearButton || !searchInput || !count || !modalToggle || rows.length === 0) {
+    if (!applyButton || !clearButton || !searchInput || !count || !modalToggle || !tbody || rows.length === 0 || !emptyRow) {
       console.error('検索機能の初期化に失敗しました');
       return;
     }
@@ -189,11 +197,55 @@ th:first-child,td:first-child{text-align:center;padding-left:0;border-right:0}
     let appliedName = '';
     let appliedTypes = [];
     let appliedMode = 'or';
+    let sortColumn = -1;
+    let sortAscending = true;
 
     function getRowTypes(row) {
       return Array.from(row.querySelectorAll('.type-badge')).map(function (badge) {
         return badge.textContent.trim().replace(/\s+/g, '');
       });
+    }
+
+    function updateSortIndicators() {
+      Array.from(document.querySelectorAll('thead th')).forEach(function (th, index) {
+        const indicator = th.querySelector('.sort-indicator');
+        if (indicator) indicator.textContent = index === sortColumn ? (sortAscending ? '▲' : '▼') : '';
+        th.setAttribute('aria-sort', index === sortColumn ? (sortAscending ? 'ascending' : 'descending') : 'none');
+      });
+    }
+
+    function sortRows(column) {
+      if (sortColumn === column) {
+        sortAscending = !sortAscending;
+      } else {
+        sortColumn = column;
+        sortAscending = true;
+      }
+
+      const sorted = rows.slice().sort(function (a, b) {
+        let comparison = 0;
+
+        if (column === 1) {
+          const aName = (a.getAttribute('data-name') || '').trim();
+          const bName = (b.getAttribute('data-name') || '').trim();
+          comparison = aName.localeCompare(bName, 'ja', { numeric: true, sensitivity: 'base' });
+        } else if (column === 2) {
+          const aType = getRowTypes(a).join('・');
+          const bType = getRowTypes(b).join('・');
+          comparison = aType.localeCompare(bType, 'ja', { numeric: true, sensitivity: 'base' });
+        } else {
+          const aValue = Number(a.cells[column]?.textContent.trim() || 0);
+          const bValue = Number(b.cells[column]?.textContent.trim() || 0);
+          comparison = aValue - bValue;
+        }
+
+        return sortAscending ? comparison : -comparison;
+      });
+
+      sorted.forEach(function (row) {
+        tbody.appendChild(row);
+      });
+      updateSortIndicators();
     }
 
     function updateTable() {
@@ -212,8 +264,35 @@ th:first-child,td:first-child{text-align:center;padding-left:0;border-right:0}
         row.hidden = !visible;
         if (visible) shown++;
       });
+
+      emptyRow.hidden = shown !== 0;
       count.textContent = shown + ' / ' + rows.length + '件';
     }
+
+    // All headers except the sprite column are sortable.
+    Array.from(document.querySelectorAll('thead th')).forEach(function (th, index) {
+      if (index === 0) return;
+      th.classList.add('sortable');
+      th.setAttribute('tabindex', '0');
+      th.setAttribute('role', 'button');
+      th.setAttribute('aria-label', th.textContent.trim() + 'で並べ替え');
+      const indicator = document.createElement('span');
+      indicator.className = 'sort-indicator';
+      indicator.setAttribute('aria-hidden', 'true');
+      th.appendChild(indicator);
+
+      th.addEventListener('click', function () {
+        sortRows(index);
+        updateTable();
+      });
+      th.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          sortRows(index);
+          updateTable();
+        }
+      });
+    });
 
     applyButton.addEventListener('click', function (event) {
       event.preventDefault();
@@ -236,6 +315,7 @@ th:first-child,td:first-child{text-align:center;padding-left:0;border-right:0}
       updateTable();
     });
 
+    updateSortIndicators();
     updateTable();
   }
 
